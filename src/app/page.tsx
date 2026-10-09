@@ -10,15 +10,12 @@ export default function Home() {
   return (
     <>
       <section className="pt-8">
-        <h1 className="text-3xl font-semibold tracking-tight">Hey, I&apos;m Ryan 👋</h1>
-        <div className="mt-6 space-y-4 leading-relaxed text-muted-foreground">
+        <h1 className="text-3xl font-semibold tracking-tight">Hi, I&apos;m Ryan.</h1>
+        <div className="mt-6 space-y-1 leading-relaxed text-muted-foreground">
+          <p>I like building cool stuff.</p>
           <p>
-            I&apos;m a software engineer, and I like building cool stuff. I&apos;ve worked everywhere
-            from startups to big companies, and started a couple of my own along the way.
-          </p>
-          <p>
-            Outside of work I like to travel and pick up languages. I write here occasionally,
-            mostly about building.
+            SWE @ <span className="text-foreground">Anduril</span>. Formerly a founder, which
+            mostly meant making bad decisions quickly.
           </p>
         </div>
         <SocialLinks className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground" />

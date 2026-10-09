@@ -4,7 +4,7 @@ export const site = {
   name: "Ryan",
   title: "Ryan — Software Engineer",
   description:
-    "Software engineer. I like building cool stuff.",
+    "SWE @ Anduril. I like building cool stuff.",
   calendar: "https://cal.com/ryan-krohne",
   // Fill these in; empty links are hidden.
   links: {
