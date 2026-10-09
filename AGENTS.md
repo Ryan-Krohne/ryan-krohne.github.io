@@ -7,3 +7,39 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## About this site
+
+Ryan's personal website. Next.js (App Router) + Tailwind + shadcn/ui. The look is quiet and text-first: one narrow column, neutral colors, Geist font. Keep it that way, and keep it personal rather than résumé-like. Ryan doesn't want it to read like LinkedIn: no metrics, no achievement bullets, no job history sections.
+
+- `src/lib/site.ts`: name, description, links, and the photo list.
+- `src/content/posts/`: posts ("Thoughts"), one `.mdx` file each.
+- `public/photos/`: images.
+
+## Writing a new post ("Thoughts")
+
+When Ryan asks for a new post:
+
+1. Create `src/content/posts/<slug>.mdx`. Make the slug short, lowercase and hyphenated, from the title. The slug becomes the URL: `/thoughts/<slug>`.
+2. Frontmatter:
+   ```md
+   ---
+   title: "Post title"
+   date: "YYYY-MM-DD"
+   summary: "One sentence, shown in link previews."
+   draft: true
+   ---
+   ```
+   - `date` is **today's date** (the day the post is written). Get it from the system (`date +%F`); don't guess it. Never change the date of an existing post unless asked.
+   - New posts start as `draft: true`. Drafts show in `npm run dev` but not on the live site. Ryan publishes a post by removing the line or setting it to `false`.
+3. Voice: first person, casual and plain, like Ryan talking. Short paragraphs. Avoid sounding like a bot: no buzzwords, no "In today's fast-paced world", no "delve", no em-dash-heavy sentences, no listicle filler, no tidy moral at the end.
+4. Don't invent personal anecdotes, quotes or statistics. If a claim needs a source, link one. If a personal story would help, leave an MDX comment like `{/* TODO: your story here */}` for Ryan to fill in. (MDX does not support HTML `<!-- -->` comments; they break the build.)
+
+## Adding photos
+
+- Put the image in `public/photos/` and add an entry to `photos` in `src/lib/site.ts`: src, alt text, width, height.
+- **Always strip metadata from phone photos first.** They usually carry GPS coordinates. Resize to about 1600px on the long side and re-save without EXIF (Pillow works: `ImageOps.exif_transpose`, then save a copy of the pixel data).
+
+## Checks
+
+Run `npx tsc --noEmit`, `npm run lint` and `npm run build` after changes.
