@@ -14,7 +14,7 @@ export default function Home() {
         <div className="mt-6 space-y-1 leading-relaxed text-muted-foreground">
           <p>I like building cool stuff.</p>
           <p>
-            SWE @ <span className="text-foreground">Anduril</span>. Formerly making bad decisions.
+            SWE @ <span className="text-foreground">Anduril</span>.
           </p>
         </div>
         <SocialLinks className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground" />
