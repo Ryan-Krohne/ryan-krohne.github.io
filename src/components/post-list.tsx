@@ -4,12 +4,12 @@ import { formatDate, type Post } from "@/lib/posts"
 function PostRow({ post, withYear }: { post: Post; withYear: boolean }) {
   return (
     <li>
-      <Link href={`/thoughts/${post.slug}`} className="group flex items-baseline justify-between gap-4">
-        <span className="font-medium underline-offset-4 group-hover:underline">
+      <Link href={`/thoughts/${post.slug}`} className="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <span className="min-w-0 font-medium underline-offset-4 group-hover:underline">
           {post.title}
           {post.draft && <span className="ml-2 text-xs text-muted-foreground">(draft)</span>}
         </span>
-        <span className="shrink-0 text-sm tabular-nums text-muted-foreground">
+        <span className="text-sm tabular-nums text-muted-foreground sm:shrink-0">
           {formatDate(post.date, { withYear })}
         </span>
       </Link>

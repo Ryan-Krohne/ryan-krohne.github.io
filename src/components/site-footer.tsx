@@ -36,7 +36,7 @@ async function currentYear() {
 
 export async function SiteFooter() {
   return (
-    <footer className="mt-24 flex items-center justify-between border-t py-8 text-sm text-muted-foreground">
+    <footer className="mt-20 flex flex-col items-start gap-4 border-t py-8 text-sm text-muted-foreground sm:mt-24 sm:flex-row sm:items-center sm:justify-between">
       <span>© {await currentYear()} {site.name}</span>
       <SocialLinks />
     </footer>
