@@ -31,7 +31,6 @@ export function SocialLinks({ className }: { className?: string }) {
 }
 
 async function currentYear() {
-  "use cache"
   return new Date().getFullYear()
 }
 
