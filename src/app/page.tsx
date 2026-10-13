@@ -3,6 +3,7 @@ import { getPosts } from "@/lib/posts"
 import { PostList } from "@/components/post-list"
 import { Section } from "@/components/section"
 import { SocialLinks } from "@/components/site-footer"
+import { assetPath } from "@/lib/site"
 
 export default function Home() {
   const posts = getPosts().slice(0, 3)
@@ -22,7 +23,7 @@ export default function Home() {
 
       <figure className="mt-16">
         <Image
-          src="/photos/cat.jpg"
+          src={assetPath("/photos/cat.jpg")}
           alt="My gray cat stretched out across a floral bedsheet"
           width={1600}
           height={1200}
