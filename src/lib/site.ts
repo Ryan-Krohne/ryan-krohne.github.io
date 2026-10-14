@@ -15,7 +15,7 @@ export const site = {
   },
 }
 
-const githubPagesPath = process.env.GITHUB_ACTIONS ? "/personal-website" : ""
+const githubPagesPath = ""
 
 export function assetPath(path: string) {
   return `${githubPagesPath}${path}`
