@@ -10,7 +10,7 @@ export default function ThoughtsPage() {
   return (
     <>
       <h1 className="pt-8 text-3xl font-semibold tracking-tight">Thoughts</h1>
-      <p className="mt-4 text-muted-foreground">Notes on building things.</p>
+      <p className="mt-4 text-muted-foreground">Sharing unfathomably uncomfortable thoughts that keep me up at night.</p>
       <div className="mt-12">
         {posts.length > 0 ? (
           <PostsByYear posts={posts} />
