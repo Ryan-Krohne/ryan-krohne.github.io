@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const githubPagesPath = process.env.GITHUB_ACTIONS ? "/personal-website" : "";
+const githubPagesPath = "";
 
 const nextConfig: NextConfig = {
   output: "export",
