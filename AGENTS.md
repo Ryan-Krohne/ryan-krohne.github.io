@@ -32,7 +32,7 @@ When Ryan asks for a new post:
    ```
    - `date` is **today's date** (the day the post is written). Get it from the system (`date +%F`); don't guess it. Never change the date of an existing post unless asked.
    - New posts start as `draft: true`. Drafts show in `npm run dev` but not on the live site. Ryan publishes a post by removing the line or setting it to `false`.
-3. Voice: first person, casual and plain, like Ryan talking. Short paragraphs. Avoid sounding like a bot: no buzzwords, no "In today's fast-paced world", no "delve", no em-dash-heavy sentences, no listicle filler, no tidy moral at the end.
+3. Voice: first person, casual and plain, like Ryan talking. Short paragraphs. The source notes do not need to be preserved as one-to-one paragraphs: freely add, split, combine, or reorder paragraphs when it improves readability and flow. Avoid sounding like a bot: no buzzwords, no "In today's fast-paced world", no "delve", no em-dash-heavy sentences, no listicle filler, no tidy moral at the end.
 4. Don't invent personal anecdotes, quotes or statistics. If a claim needs a source, link one. If a personal story would help, leave an MDX comment like `{/* TODO: your story here */}` for Ryan to fill in. (MDX does not support HTML `<!-- -->` comments; they break the build.)
 
 ## Adding photos
