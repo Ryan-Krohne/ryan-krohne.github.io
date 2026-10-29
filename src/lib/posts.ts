@@ -8,6 +8,7 @@ export type Post = {
   slug: string
   title: string
   date: string
+  timestamp?: string
   summary: string
   draft: boolean
   content: string
@@ -19,7 +20,12 @@ function readPost(file: string): Post {
   return {
     slug: file.replace(/\.mdx?$/, ""),
     title: data.title ?? "Untitled",
-    date: data.date ? new Date(data.date).toISOString() : "",
+    date: data.timestamp
+      ? new Date(data.timestamp).toISOString()
+      : data.date
+        ? new Date(data.date).toISOString()
+        : "",
+    timestamp: data.timestamp ? new Date(data.timestamp).toISOString() : undefined,
     summary: data.summary ?? "",
     draft: data.draft === true,
     content,
@@ -47,5 +53,16 @@ export function formatDate(iso: string, { withYear = true } = {}) {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
+  })
+}
+
+export function formatTimestamp(iso: string) {
+  return new Date(iso).toLocaleString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
   })
 }

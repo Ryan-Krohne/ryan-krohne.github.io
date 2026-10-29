@@ -26,14 +26,17 @@ When Ryan asks for a new post:
    ---
    title: "Post title"
    date: "YYYY-MM-DD"
+   timestamp: "YYYY-MM-DDTHH:mm:ss±HH:MM"
    summary: "One sentence, shown in link previews."
-   draft: true
+   draft: false
    ---
    ```
    - `date` is **today's date** (the day the post is written). Get it from the system (`date +%F`); don't guess it. Never change the date of an existing post unless asked.
-   - New posts start as `draft: true`. Drafts show in `npm run dev` but not on the live site. Ryan publishes a post by removing the line or setting it to `false`.
+   - Include the actual local write/publish time in `timestamp`, including the timezone offset. Capture it when the post is pushed, rather than estimating it later. The site displays this timestamp near the title. Older posts without a timestamp should be left alone.
+   - Posts submitted by Ryan should go live by default, so use `draft: false` (or omit the line if the site treats omission as published).
 3. Voice: first person, casual and plain, like Ryan talking. Short paragraphs. The source notes do not need to be preserved as one-to-one paragraphs: freely add, split, combine, or reorder paragraphs when it improves readability and flow. Avoid sounding like a bot: no buzzwords, no "In today's fast-paced world", no "delve", no em-dash-heavy sentences, no listicle filler, no tidy moral at the end.
-4. Don't invent personal anecdotes, quotes or statistics. If a claim needs a source, link one. If a personal story would help, leave an MDX comment like `{/* TODO: your story here */}` for Ryan to fill in. (MDX does not support HTML `<!-- -->` comments; they break the build.)
+4. When Ryan sends rough blog text, correct spelling and punctuation, fix obvious typos, and add breathing room by splitting dense text into readable paragraphs. Preserve his meaning, casual voice, and rough edges; do not over-edit or turn it into polished generic prose.
+5. Don't invent personal anecdotes, quotes or statistics. If a claim needs a source, link one. If a personal story would help, leave an MDX comment like `{/* TODO: your story here */}` for Ryan to fill in. (MDX does not support HTML `<!-- -->` comments; they break the build.)
 
 ## Adding photos
 
