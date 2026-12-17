@@ -47,6 +47,11 @@ export default function Home() {
             .
           </h1>
 
+          {/* Subtitle / summary */}
+          <p className="mt-5 text-[15px] md:text-[16px] leading-[1.65] text-[#a3a3a3] max-w-[44ch] mx-auto">
+            I like building cool stuff
+          </p>
+
           {/* Action / Nav links */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-5 text-sm font-medium">
             <Link
