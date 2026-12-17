@@ -35,7 +35,7 @@ export default function Home() {
 
           {/* Main punchy statement */}
           <h1 className="text-[19px] sm:text-[22px] md:text-[26px] leading-[1.35] tracking-[-0.015em] text-[#fafafa] max-w-[28ch] mx-auto font-medium">
-            Software engineer building systems at{" "}
+            Software engineer at{" "}
             <a
               href="https://www.anduril.com"
               target="_blank"
@@ -46,11 +46,6 @@ export default function Home() {
             </a>
             .
           </h1>
-
-          {/* Subtitle / summary */}
-          <p className="mt-5 text-[15px] md:text-[16px] leading-[1.65] text-[#a3a3a3] max-w-[44ch] mx-auto">
-            I like building cool stuff, hacking on distributed systems, and thinking out loud.
-          </p>
 
           {/* Action / Nav links */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-5 text-sm font-medium">
