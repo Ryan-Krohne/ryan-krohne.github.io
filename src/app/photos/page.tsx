@@ -18,7 +18,7 @@ export default function PhotosPage() {
         Photos
       </h1>
       <p className="mt-3 text-sm sm:text-base text-neutral-400">
-        Things I&apos;ve seen.
+        Fleeting moments from my life.
       </p>
       <div className="mt-12">
         {photos.length > 0 ? (
