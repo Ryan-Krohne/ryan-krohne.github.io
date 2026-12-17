@@ -6,7 +6,6 @@ import { formatDate, formatTimestamp, getPost, getPosts } from "@/lib/posts"
 
 export function generateStaticParams() {
   const slugs = getPosts().map((p) => ({ slug: p.slug }))
-  // Cache Components requires at least one param; this placeholder just 404s.
   return slugs.length > 0 ? slugs : [{ slug: "_" }]
 }
 
@@ -20,15 +19,20 @@ export default async function PostPage({ params }: PageProps<"/thoughts/[slug]">
   if (!post) notFound()
 
   return (
-    <article className="pt-8">
-      <Link href="/thoughts" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+    <article className="mx-auto max-w-2xl px-5 py-12 md:py-20">
+      <Link
+        href="/thoughts"
+        className="font-mono text-[11px] tracking-[0.18em] uppercase text-neutral-400 hover:text-neutral-800 dark:text-neutral-500 dark:hover:text-neutral-200 transition-colors"
+      >
         ← Thoughts
       </Link>
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight">{post.title}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <h1 className="mt-6 text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+        {post.title}
+      </h1>
+      <p className="mt-2 font-mono text-xs text-neutral-400 dark:text-neutral-500">
         {post.timestamp ? formatTimestamp(post.timestamp) : formatDate(post.date)}
       </p>
-      <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:underline-offset-4">
+      <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-a:underline-offset-4 prose-p:leading-relaxed">
         <MDXRemote source={post.content} />
       </div>
     </article>

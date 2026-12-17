@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { site } from "@/lib/site"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SiteHeader } from "@/components/site-header"
-import { SiteFooter } from "@/components/site-footer"
+import { FloatingMenu } from "@/components/floating-menu"
 import "./globals.css"
 
 const geistSans = Geist({
@@ -17,23 +17,23 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: { default: site.title, template: `%s — ${site.name}` },
+  title: { default: site.title, template: `%s — ${site.fullName}` },
   description: site.description,
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="mx-auto flex min-h-full max-w-2xl flex-col px-6">
+      <body className="min-h-full bg-[#0a0a0a] text-neutral-100 antialiased font-sans selection:bg-white selection:text-black">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+          <div className="relative min-h-dvh flex flex-col justify-between">
             <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <main className="flex-1 w-full">{children}</main>
+            <FloatingMenu />
           </div>
         </ThemeProvider>
       </body>

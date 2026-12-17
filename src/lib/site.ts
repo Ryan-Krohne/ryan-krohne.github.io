@@ -2,16 +2,16 @@
 
 export const site = {
   name: "Ryan",
-  title: "Ryan — Software Engineer",
+  fullName: "Ryan Krohne",
+  title: "Ryan Krohne",
   description:
     "SWE @ Anduril. I like building cool stuff.",
   calendar: "https://cal.com/ryan-krohne",
-  // Fill these in; empty links are hidden.
   links: {
     email: "",
-    github: "",
-    linkedin: "",
-    x: "",
+    github: "https://github.com/Ryan-Krohne",
+    linkedin: "https://www.linkedin.com/in/ryankrohne/",
+    x: "https://x.com",
   },
 }
 
